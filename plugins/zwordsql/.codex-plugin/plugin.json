@@ -1,0 +1,27 @@
+{
+  "name": "zwordsql",
+  "version": "0.0.1",
+  "description": "SQL interface to Zword for querying and annotating binaries across disassembly, CFG, IR/SSA/HIR, pseudocode, dataflow, C++/ObjC/Swift, types, patches, and bindiff",
+  "author": {
+    "name": "Elias Bachaalany",
+    "email": "elias.bachaalany@gmail.com",
+    "url": "https://github.com/0xeb"
+  },
+  "repository": "https://github.com/0xeb/zwordsql-skills",
+  "license": "LicenseRef-Human-Origin-Source-1.0",
+  "keywords": ["zword", "reverse-engineering", "sql", "decompilation", "rust"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "ZWORDSQL",
+    "shortDescription": "Reverse engineering skills for ZWORDSQL-driven binary analysis",
+    "longDescription": "Adds a namespaced ZWORDSQL skill set for fast pure-Rust binary triage, CFG/IR/SSA/HIR/decompilation SQL queries, dataflow, C++/ObjC/Swift metadata, types, patching, and bindiffing.",
+    "developerName": "Elias Bachaalany",
+    "category": "Reverse Engineering",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": [
+      "Open this binary with zwordsql and orient its metadata, segments, imports, and largest functions.",
+      "Decompile this function and inspect its HIR calls, IR/SSA, and caller arguments.",
+      "Diff these two builds with zwordsql --diff and triage changed functions."
+    ]
+  }
+}

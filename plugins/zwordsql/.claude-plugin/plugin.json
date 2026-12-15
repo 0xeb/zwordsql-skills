@@ -1,0 +1,12 @@
+{
+  "name": "zwordsql",
+  "version": "0.0.1",
+  "description": "SQL interface to Zword for querying and annotating binaries across disassembly, CFG, IR/SSA/HIR, pseudocode, dataflow, C++/ObjC/Swift, types, patches, and bindiff",
+  "author": {
+    "name": "Elias Bachaalany",
+    "email": "elias.bachaalany@gmail.com"
+  },
+  "repository": "https://github.com/0xeb/zwordsql-skills",
+  "license": "LicenseRef-Human-Origin-Source-1.0",
+  "keywords": ["zword", "reverse-engineering", "sql", "decompilation", "rust"]
+}
