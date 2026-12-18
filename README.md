@@ -1,10 +1,10 @@
 # zwordsql-skills
 
-Claude Code / Copilot CLI and Codex plugin packaging for **zwordsql** (`v0.0.1`), a live SQL interface to the pure-Rust [Zword](https://zword.to/) reverse engineering engine built on [libxsql-rs](https://github.com/0xeb/libxsql-rs).
+Claude Code / Copilot CLI and Codex plugin packaging for **zwordsql**, a live SQL interface to the pure-Rust [Zword](https://zword.to/) reverse engineering engine built on [libxsql-rs](https://github.com/0xeb/libxsql-rs).
 
 ## Prerequisites
 
-- **`zwordsql` (`v0.0.1`)** built (`cargo build --release --manifest-path zwordsql/Cargo.toml`) and placed on your `PATH`. No external RE tool, JVM, or Python runtime is required.
+- **`zwordsql`** built (`cargo build --release --manifest-path zwordsql/Cargo.toml`) and placed on your `PATH`. No external RE tool, JVM, or Python runtime is required.
 - Verify: `zwordsql --version`
 
 ## Installation
@@ -104,6 +104,6 @@ Keep this checkout where it is and use the bundled marketplace file at `.agents/
 
 ## Links
 
-- [zwordsql](https://github.com/0xeb/zwordsql) — SQL CLI and HTTP server (`v0.0.1`)
+- [zwordsql](https://github.com/0xeb/zwordsql) — SQL CLI and HTTP server
 - [Zword](https://zword.to/) — embedded Rust RE engine
 - [libxsql-rs](https://github.com/0xeb/libxsql-rs) — Rust SQLite virtual table framework

@@ -5,7 +5,7 @@ description: Durably rename functions and local variables, add/edit/delete comme
 
 # zwordsql: Durable Annotations & History
 
-All writes land atomically in Zword's revisioned `annotations/v1/` log inside `--store`, so edits survive restarts and are immediately visible to `zword`, `zword-mcp`, and `zword-gui`.
+All writes land atomically in Zword's revisioned `annotations/v1/` log inside `--store`, so edits survive restarts and stay live-synchronized bidirectionally with `zword`, `zword-mcp`, and `zword-gui` (a warm `zwordsql --http` server sees external writes on the next query).
 
 ## Writable Surfaces
 
