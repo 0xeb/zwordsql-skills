@@ -11,7 +11,7 @@ description: High-signal multi-table SQL audit workflows for binary triage, atta
 SELECT key, value FROM binary;
 SELECT module, COUNT(*) AS cnt FROM imports GROUP BY module ORDER BY cnt DESC LIMIT 10;
 SELECT hex(addr) AS addr, name, size, confidence FROM funcs ORDER BY size DESC LIMIT 10;
-SELECT * FROM sweep_results;
+SELECT * FROM coverage;  -- index status and coverage: attributed_percent, index_completeness, bounded_by (the limit to raise), coverage_reason rows
 ```
 
 ## 2. Crypto & Compression Hunting

@@ -7,10 +7,10 @@ description: Define C structs, unions, enums, and typedefs via parse_decls() or 
 
 ## Tables & Views
 
-- `types(ordinal, name, kind, size, align, member_count, definition, provenance)` — insertable via C declarations
+- `types(ordinal, name, kind, size, align, member_count, definition, provenance)` — insertable via C declarations; `size`/`align` are Zword's layout for the binary's ABI (a typedef's is its target's), NULL for a type it cannot lay out
 - `types_members(type_name, member_idx, member_name, member_type, offset, bit_offset, bit_width)`
 - `types_enum_values(type_name, value_idx, name, value)`
-- `types_func_args(func_addr, func_name, arg_idx, arg_name, arg_type, calling_conv, return_type)`
+- `types_func_args(func_addr, func_name, arg_idx, arg_name, arg_type, calling_conv, return_type)` — types as C (`wchar_t *`); `calling_conv` is NULL when the prototype names none (the binary's ABI applies)
 - `applied_types(addr, kind, target_key, type_text, provenance)`
 - Views: `types_v_structs`, `types_v_unions`, `types_v_enums`, `types_v_typedefs`, `types_v_funcs`, `types_v_inheritance`
 

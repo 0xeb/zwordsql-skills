@@ -24,5 +24,5 @@ description: Bottom-up recursive binary understanding, structure recovery, and d
    SELECT line_num, hex(addr) AS insn, line FROM pseudocode WHERE func_addr = <ea>;
    ```
 4. **Recover structs/enums** via `parse_decls(...)` and verify offsets in `types_members`.
-5. **Commit durable annotations** (`UPDATE funcs SET name = ...`, `UPDATE decomp_lvars SET name = ...`, `INSERT INTO comments`, `INSERT INTO bookmarks`) so callers immediately display the recovered names on subsequent decompilations!
+5. **Commit durable annotations** (`UPDATE funcs SET name = ...`, `UPDATE names SET name = ...` for globals, `UPDATE decomp_lvars SET name = ...`, `INSERT INTO comments`, `INSERT INTO bookmarks`) so callers immediately display the recovered names on subsequent decompilations!
 6. **Check coverage & history** via `annotations_history` and `v_partial_decomp`.

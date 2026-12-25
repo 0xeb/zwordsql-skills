@@ -68,7 +68,7 @@ Keep this checkout where it is and use the bundled marketplace file at `.agents/
 - `SKILL.md` is the canonical skill contract and remains the source of truth.
 - Dual plugin manifests (`.claude-plugin/` and `.codex-plugin/`) live side by side so Claude Code, GitHub Copilot CLI, and Codex share the exact same skill set without renaming skills.
 
-## Skills (15)
+## Skills (16)
 
 | Skill | Description | When to Use |
 |---|---|---|
@@ -78,13 +78,14 @@ Keep this checkout where it is and use the bundled marketplace file at `.agents/
 | `grep` | Unified entity discovery (`grep`, `names`, `symbols`, `exports`, `imports`, `entities`, `signatures`) | Finding any named entity or running `apply_signatures()` |
 | `xrefs` | Cross-references, data refs, bounded call graphs, shortest paths, `callers`/`callees`/`string_refs` | Caller/callee graphs, reachability paths from entry to sensitive APIs |
 | `decompiler` | Full 4-stage pipeline (`ir`, `ssa`, `ssa_phis`, `hir`, `hir_calls`, `hir_call_args`, `pseudocode`, `decomp_lvars`, `decomp_diagnostics`, `func_summaries`) + 13 `hir_v_*` views | Decompiling functions, auditing IR/SSA/HIR structure, renaming locals |
-| `dataflow` | Cross-caller `caller_args`, backward `value_origin`, forward `value_uses`, CPU `emulate()` | Recovering constant arguments across callers or emulating decoders in SQL |
+| `dataflow` | Cross-caller `caller_args`, backward `value_origin`, forward `value_uses` | Recovering constant arguments across callers, tracing where values come from and go |
+| `emulation` | The `emulation` table: arguments and buffers, import stubs, `until` stops, return values, written memory, batch runs | Running decoders and initializers on chosen input, reading registers mid-function |
 | `oo-metadata` | C++ RTTI/vtables (`cpp_*`), Mach-O ObjC (`objc_*`), Swift (`swift_types`), `go_funcs`, `macho_fixups` | Class hierarchy recovery, vtable slot mapping, Apple/Go metadata |
-| `annotations` | Durable writes (`funcs.name`, `comments`, `bookmarks`, `decomp_lvars`), `annotations_history`, export/import | Renaming, commenting, bookmarking, reviewing revision history, moving annotations |
+| `annotations` | Durable writes (`names`, `funcs.name`, `comments`, `bookmarks`, `decomp_lvars`), the `annotations` table, `annotations_history`, export/import | Renaming, commenting, bookmarking, reviewing revision history, moving annotations |
 | `types` | `types`, `types_members`, `types_enum_values`, `types_func_args`, `applied_types`, `parse_decls()`, `types_v_*` | Defining C structs/unions/enums/typedefs and inspecting ABI layouts |
-| `patching` | Writable `patches`, `assemble()`, `--write-patched` | Assembling instructions, managing patch sets, emitting patched binaries |
+| `patching` | Writable `patches`, `patch_preview`, `assemble()`, `--write-patched` | Assembling instructions, managing patch sets, emitting patched binaries |
 | `bindiff` | `--diff <old>` & `diff_funcs` SQL patch diffing | Comparing two builds and triaging changed/added/removed functions |
-| `functions` | Complete catalog of all 20 `zwordsql` scalar UDFs | Looking up any `zwordsql` SQL function signature |
+| `functions` | Complete catalog of all 20 `zwordsql` scalar UDFs (including `apply_type`) | Looking up any `zwordsql` SQL function signature |
 | `analysis` | Multi-table audit & security hunting recipes (`v_crypto_suspects`, `untrusted_text`, `v_partial_decomp`) | Rapid triage, crypto/vulnerability hunting, prompt-injection screening |
 | `re-source` | Bottom-up binary understanding, structure recovery, and durable annotation workflow | Systematic function-by-function source recovery |
 

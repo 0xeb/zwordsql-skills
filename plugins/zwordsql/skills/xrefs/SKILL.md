@@ -10,7 +10,7 @@ description: Analyze callers, callees, data references, bounded call graphs, and
 | Surface | Columns | Filter / Notes |
 |---|---|---|
 | `xrefs` | `from_addr, to_addr, is_code, ref_type, from_func_addr` | Indexed on `to_addr`, `from_addr`, `from_func_addr` |
-| `data_refs` | `from_addr, to_addr, from_func_addr, from_func_name, ref_type` | Non-code references (`data_addr`, `data_read`, `data_write`, `data_ptr`) |
+| `data_refs` | `from_addr, to_addr, from_func_addr, from_func_name, ref_type` | Non-code references (`data_addr`, `data_read`, `data_write`, `data_rw` (read and written by one instruction), `data_ptr`) |
 | `call_graph` | `root_addr, from_addr, from_name, to_addr, to_name, depth` (hidden: `max_depth`) | `WHERE root_addr = ? [AND max_depth = ?]` |
 | `shortest_path` | `from_addr, to_addr, step, node_addr, node_name` | `WHERE from_addr = ? AND to_addr = ?` |
 | `callers` (view) | `func_addr, func_name, call_addr, caller_addr, caller_name, kind` | Code refs into `func_addr` |

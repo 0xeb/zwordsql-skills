@@ -26,9 +26,18 @@ curl -s -X POST -H "Authorization: Bearer <secret>" http://127.0.0.1:8080/shutdo
 
 # Container/slice selection, bindiff, and sweep warm-up
 zwordsql -s universal.macho --image slice:0 -q "SELECT * FROM binary"
+# Raw firmware as a view: a Sega Mega Drive ROM needs no options; raw images name arch and base
+zwordsql -s game.bin --image firmware -q "SELECT hex(addr), name FROM funcs"
+zwordsql -s flash.bin --image firmware:arch=cortex-m,base=0x08000000 -q "SELECT COUNT(*) FROM funcs"
+zwordsql -s rom.img --image firmware:arch=m68k,base=0x0,vectors,abi=gcc -q "SELECT * FROM coverage"
 zwordsql -s app-new.exe --diff app-old.exe -q "SELECT status, COUNT(*) FROM diff_funcs GROUP BY status"
-zwordsql -s target.exe --sweep 1024 -q "SELECT * FROM sweep_results"
+zwordsql -s target.exe --sweep 1024 -q "SELECT * FROM coverage"
+# A warm server after a sweep and an annotation import (both run first, then it serves)
+zwordsql -s target.exe --sweep 1024 --import-annotations notes.json --http 8080
 ```
+
+A failed statement makes `-q`, `-f` and `--connect` exit 1 after printing every statement's output,
+so scripts can test the exit status. `--format` applies to `--connect` output too.
 
 ## First-Contact Orientation Queries
 
@@ -53,11 +62,12 @@ SELECT name, is_supported, notes FROM sql_capabilities;
 - `grep` — unified search across `grep`, `names`, `symbols`, `exports`, `imports`, `entities`
 - `xrefs` — `xrefs`, `data_refs`, `call_graph`, `shortest_path`, `callers`, `callees`, `string_refs`
 - `decompiler` — `ir`, `ssa`, `ssa_phis`, `hir`, `hir_calls`, `hir_call_args`, `pseudocode`, `decomp_lvars`, `decomp_diagnostics`, `func_summaries`, 13 `hir_v_*` views
-- `dataflow` — `caller_args`, `value_origin`, `value_uses`, `emulate()`
+- `dataflow` — `caller_args`, `value_origin`, `value_uses`
+- `emulation` — run a function in Zword's emulator: arguments, stubs, stop at an instruction, return values, written memory
 - `oo-metadata` — `cpp_*`, `objc_*`, `swift_types`, `go_funcs`, `macho_fixups`
-- `annotations` — durable renames, comments, bookmarks, history, export/import
+- `annotations` — durable renames (functions and globals via `names`), comments, bookmarks, every saved entry (`annotations` table: notes, tags), history, export/import
 - `types` — `types*`, `applied_types`, `parse_decls()`, `types_v_*`
-- `patching` — `patches`, `assemble()`, `--write-patched`
+- `patching` — `patches`, `patch_preview`, `assemble()`, `--write-patched`
 - `bindiff` — `--diff` / `diff_funcs`
 - `functions` — complete scalar UDF catalog
 - `analysis` / `re-source` — audit & bottom-up recovery workflows

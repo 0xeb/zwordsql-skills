@@ -5,13 +5,13 @@ description: Query Zword's 4-stage semantic pipeline (IR, SSA, SSA phis, HIR, st
 
 # zwordsql: Decompiler, IR, SSA & HIR
 
-All semantic tables share a per-function cached `zword::decompile::pipeline::Output`, so joining `ir`, `ssa`, `hir`, `hir_calls`, `decomp_lvars`, `func_summaries`, and `pseudocode` for the same `func_addr` lifts and decompiles **once**.
+Each semantic table decompiles its function when it is queried (zwordsql keeps no copy between queries), so joining `ir`, `ssa`, `hir`, `hir_calls`, `decomp_lvars`, `func_summaries` and `pseudocode` for one `func_addr` decompiles it once per table: select only the tables you need. An address with no code gives no rows; a function Zword cannot analyse is an error.
 
 ## Semantic Tables (all require `WHERE func_addr = <addr>`)
 
 | Table | Key Columns |
 |---|---|
-| `pseudocode` | `func_addr, line_num, line, addr, bytes` (per-line original instruction address & bytes!) |
+| `pseudocode` | `func_addr, line_num, line, addr, bytes` (per-line original instruction address & bytes; `addr` is NULL on a line no instruction produced: a declaration, a brace) |
 | `ir` | `func_addr, block_addr, addr, seq, effect_idx, lift_status, op_name, bytes, effect_json` |
 | `ssa` | `func_addr, block_addr, addr, effect_idx, def_id, variable, origin_kind, reads, writes, clobbers` |
 | `ssa_phis` | `func_addr, block_addr, phi_def_id, variable, pred_block, input_def_id` |
@@ -22,9 +22,20 @@ All semantic tables share a per-function cached `zword::decompile::pipeline::Out
 | `decomp_diagnostics` | `func_addr, category (issue\|assumption\|unknown), kind, addr, detail` |
 | `func_summaries` | `func_addr, name, status, boundary_confidence, convention, param_count, returns_kind, return_reg, preserved_regs, call_count, tail_call_count, return_count, if_count, loop_count, switch_count, goto_count, unknown_count` |
 
+Column notes:
+- `ssa.variable`, `ssa_phis.variable`: a register's name (`rax`), `segment:fs`, or a state variable (`flags`, `nzcv`, `memory`, `direction_flag`).
+- `hir.text`: an `if`/`while` names its condition's HIR value (`v12`, `!v12` when negated); an expression row is `v<id> = ` and Zword's HIR operation as JSON (operands are value ids); a terminator row is Zword's terminator as JSON.
+- `hir.is_signed`: 1 for a signed compare (`cmp` with `slt`/`sle`/`sgt`/`sge`; `cond` reading `l`/`ge`/`le`/`g` flags), an arithmetic right shift, and a sign extension (`ext`).
+- `hir_calls.callee_addr`: the target, or for a call through an import the import's slot (the `imports.addr`, as `callers` and `xrefs` give it). `callee_name` is the name the pseudocode prints, which can name a runtime function `funcs` lists as `sub_<hex>`. `convention` is Zword's name (`microsoft_x64`, `sysv_amd64`, `i386:stdcall`, ...).
+- `hir_call_args.arg_loc`: the argument register, or `stack+0x<offset>`; `arg_value`: a constant in hex, else its HIR value (`v<id>`). `caller_args` gives where an argument's value comes from.
+- `decomp_lvars.kind`: `param:<register>` for a parameter, else the variable's class; `name` is your name for it, else the name a saved variable type gives it (`apply_type` with a new name), else `raw_name`.
+- `decomp_diagnostics`: `kind` is the issue's or assumption's name; `detail` is Zword's record of it as JSON.
+
 ## 13 Canonical HIR Structural Views (+ `v_partial_decomp`)
 
 `hir_v_calls`, `hir_v_indirect_calls`, `hir_v_loops`, `hir_v_ifs`, `hir_v_comparisons`, `hir_v_assignments`, `hir_v_derefs`, `hir_v_returns`, `hir_v_signed_ops`, `hir_v_calls_in_ifs`, `hir_v_calls_in_loops`, `hir_v_call_chains`, `hir_v_leaf_funcs`, `v_partial_decomp`.
+
+Each view works for one function (`WHERE func_addr = ...`) or for the whole binary (no filter: it decompiles every function in `funcs`, which takes a while on a large binary).
 
 ## Recipes
 
@@ -45,4 +56,5 @@ SELECT op_name, COUNT(*) AS cnt FROM ir WHERE func_addr = 0x14000ca10 GROUP BY o
 
 -- Rename a local variable durably
 UPDATE decomp_lvars SET name = 'file_handle' WHERE func_addr = 0x14000ca10 AND raw_name = 'v2';
+-- (variables are renamed in functions listed in `funcs`; Zword shows variable names only there)
 ```
