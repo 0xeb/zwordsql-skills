@@ -20,6 +20,7 @@ Each semantic table decompiles its function when it is queried (zwordsql keeps n
 | `hir_call_args` | `func_addr, call_idx, call_addr, callee_addr, callee_name, arg_idx, arg_loc, arg_value` |
 | `decomp_lvars` | `func_addr, var_idx, raw_name, name (rw), kind, bits, is_arg, is_join, stack_offset` |
 | `decomp_diagnostics` | `func_addr, category (issue\|assumption\|unknown), kind, addr, detail` |
+| `decomp_partial_reasons` | `func_addr, part, rank, reason, code, count, addr, detail, kinds_total` |
 | `func_summaries` | `func_addr, name, status, boundary_confidence, convention, param_count, returns_kind, return_reg, preserved_regs, call_count, tail_call_count, return_count, if_count, loop_count, switch_count, goto_count, unknown_count` |
 
 Column notes:
@@ -30,6 +31,13 @@ Column notes:
 - `hir_call_args.arg_loc`: the argument register, or `stack+0x<offset>`; `arg_value`: a constant in hex, else its HIR value (`v<id>`). `caller_args` gives where an argument's value comes from.
 - `decomp_lvars.kind`: `param:<register>` for a parameter, else the variable's class; `name` is your name for it, else the name a saved variable type gives it (`apply_type` with a new name), else `raw_name`.
 - `decomp_diagnostics`: `kind` is the issue's or assumption's name; `detail` is Zword's record of it as JSON.
+- `decomp_partial_reasons`: why a function's decompilation is partial, one row per kind of gap, as
+  Zword's `decompile` answer gives them (no rows for a complete function). `part` is
+  `decompilation`, or `types` when saved types made the text partial; `rank` is Zword's order;
+  `count` how often the reason applies; `addr` its first address (NULL when it names none); `code`
+  Zword's reason code where it has one; `detail` the note of a gap with a field of its own
+  (`function_end`, `landing_pads`, `x87_result`, `unwind_part`). `kinds_total` can exceed the
+  rows: Zword lists at most six kinds. Requires `WHERE func_addr = <addr>`.
 
 ## 13 Canonical HIR Structural Views (+ `v_partial_decomp`)
 
@@ -48,6 +56,9 @@ FROM pseudocode WHERE func_addr = 0x14000ca10;
 SELECT status, convention, param_count, returns_kind, call_count, if_count, loop_count, unknown_count
 FROM func_summaries WHERE func_addr = 0x14000ca10;
 SELECT category, kind, hex(addr) AS at, detail FROM decomp_diagnostics WHERE func_addr = 0x14000ca10;
+-- Why it is partial, in Zword's words
+SELECT part, rank, reason, count, hex(addr) AS first_at FROM decomp_partial_reasons
+WHERE func_addr = 0x14000ca10 ORDER BY part, rank;
 
 -- Query SSA phi merges and lifted IR ops
 SELECT hex(block_addr) AS blk, phi_def_id, variable, hex(pred_block) AS pred, input_def_id

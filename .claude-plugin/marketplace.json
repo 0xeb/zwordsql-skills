@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "zwordsql",
-      "version": "0.0.3",
+      "version": "0.0.4",
       "description": "SQL interface to Zword for querying and annotating binaries across disassembly, CFG, IR/SSA/HIR, pseudocode, dataflow, C++/ObjC/Swift, types, patches, and bindiff",
       "author": {
         "name": "Elias Bachaalany",

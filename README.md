@@ -77,7 +77,7 @@ Keep this checkout where it is and use the bundled marketplace file at `.agents/
 | `data` | Strings, mapped bytes, wildcard byte/insn/constant search, PE resources, `resolve_data()` | String/byte/crypto-constant hunting, PE resource inspection |
 | `grep` | Unified entity discovery (`grep`, `names`, `symbols`, `exports`, `imports`, `entities`, `signatures`) | Finding any named entity or running `apply_signatures()` |
 | `xrefs` | Cross-references, data refs, bounded call graphs, shortest paths, `callers`/`callees`/`string_refs` | Caller/callee graphs, reachability paths from entry to sensitive APIs |
-| `decompiler` | Full 4-stage pipeline (`ir`, `ssa`, `ssa_phis`, `hir`, `hir_calls`, `hir_call_args`, `pseudocode`, `decomp_lvars`, `decomp_diagnostics`, `func_summaries`) + 13 `hir_v_*` views | Decompiling functions, auditing IR/SSA/HIR structure, renaming locals |
+| `decompiler` | Full 4-stage pipeline (`ir`, `ssa`, `ssa_phis`, `hir`, `hir_calls`, `hir_call_args`, `pseudocode`, `decomp_lvars`, `decomp_diagnostics`, `decomp_partial_reasons`, `func_summaries`) + 13 `hir_v_*` views | Decompiling functions, auditing IR/SSA/HIR structure, renaming locals |
 | `dataflow` | Cross-caller `caller_args`, backward `value_origin`, forward `value_uses` | Recovering constant arguments across callers, tracing where values come from and go |
 | `emulation` | The `emulation` table: arguments and buffers, import stubs, `until` stops, return values, written memory, batch runs | Running decoders and initializers on chosen input, reading registers mid-function |
 | `oo-metadata` | C++ RTTI/vtables (`cpp_*`), Mach-O ObjC (`objc_*`), Swift (`swift_types`), `go_funcs`, `macho_fixups` | Class hierarchy recovery, vtable slot mapping, Apple/Go metadata |
